@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Number Guessing Game</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 min-h-screen flex items-center justify-center">
+    <div class="max-w-xl w-full bg-white rounded-lg shadow p-8">
+      <h1 class="text-2xl font-bold mb-4">Number Guessing Game</h1>
+
+      {% if message %}
+        <div class="mb-4 p-3 rounded bg-yellow-100 text-yellow-800">{{ message }}</div>
+      {% endif %}
+
+      {% if not correct %}
+      <form method="post" class="mb-4">
+        <label class="block text-sm font-medium text-gray-700">Enter your guess (1-100)</label>
+        <input name="guess" type="number" min="1" max="100" required class="mt-1 block w-full rounded border-gray-300" />
+        <div class="mt-4 flex gap-2">
+          <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded">Guess</button>
+          <a href="/reset" class="px-4 py-2 bg-gray-200 rounded">New Game</a>
+          <a href="/leaderboard" class="px-4 py-2 bg-green-200 rounded">Leaderboard</a>
+        </div>
+      </form>
+
+      <p class="text-sm text-gray-600">Attempts: <strong>{{ attempts }}</strong></p>
+      {% else %}
+      <div class="p-4 bg-green-50 rounded mb-4">
+        <h2 class="text-lg font-semibold">🎉 You guessed it in {{ attempts }} attempts!</h2>
+        <p class="text-sm text-gray-700 mt-2">Save your score:</p>
+        <form method="post" action="/save_score" class="mt-3 flex gap-2">
+          <input name="name" placeholder="Your name" class="rounded border-gray-300 px-3 py-2" />
+          <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded">Save Score</button>
+        </form>
+      </div>
+      <div class="flex gap-2">
+        <a href="/" class="px-4 py-2 bg-blue-600 text-white rounded">Play Again</a>
+        <a href="/leaderboard" class="px-4 py-2 bg-green-200 rounded">Leaderboard</a>
+      </div>
+      {% endif %}
+    </div>
+  </body>
+</html>
